@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif Bangun Ruang - Fase F</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0D5C75;
+            --primary-light: #167d9e;
+            --accent-color: #FFD166;
+            --accent-hover: #ffc233;
+            --bg-color: #F8F9FA;
+            --text-color: #2B2D42;
+            --text-light: #6C757D;
+            --white: #FFFFFF;
+            --success-color: #2F9E44;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .header-title h1 {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .header-title p {
+            font-size: 11px;
+            color: var(--accent-color);
+            font-weight: 300;
+        }
+
+        .header-meta {
+            text-align: right;
+        }
+
+        .header-meta .author {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .header-meta .school {
+            font-size: 10px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Main Workspace Layout (16:9 Aspect Ratio Container) */
+        .workspace {
+            flex: 1;
+            display: flex;
+            height: calc(100vh - 65px);
+        }
+
+        /* Left Split Panel (50%) */
+        .panel-left {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+            border-right: 2px solid #E9ECEF;
+            height: 100%;
+        }
+
+        /* Right Split Panel (50% Full Height) */
+        .panel-right {
+            width: 50%;
+            height: 100%;
+            position: relative;
+            background: #E5E5E5;
+        }
+
+        /* Navigation Tabs */
+        .tabs-nav {
+            display: flex;
+            background-color: #EDF2F4;
+            border-bottom: 1px solid #E9ECEF;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 14px 10px;
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            background-color: rgba(13, 92, 117, 0.05);
+            color: var(--primary-color);
+        }
+
+        .tab-btn.active {
+            background-color: var(--white);
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Content Area */
+        .content-container {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography inside Content */
+        h2 {
+            color: var(--primary-color);
+            font-size: 18px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+
+        p {
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            color: #4A4A4A;
+        }
+
+        /* Custom Styles for Each Section */
+        .objective-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .objective-list li {
+            font-size: 13px;
+            position: relative;
+            padding-left: 26px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .objective-list li::before {
+            content: "\f00c";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--success-color);
+            font-size: 12px;
+        }
+
+        /* Material Content Accents */
+        .info-box {
+            background-color: #E6F4F8;
+            border-left: 4px solid var(--primary-light);
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            font-size: 12.5px;
+        }
+
+        .formula-card {
+            background: #F8F9FA;
+            border: 1px solid #E9ECEF;
+            border-radius: 6px;
+            padding: 14px;
+            margin-top: 12px;
+        }
+
+        .formula-title {
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--primary-color);
+            margin-bottom: 6px;
+        }
+
+        .math-text {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-weight: bold;
+            font-size: 14px;
+            color: #111;
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            background: var(--white);
+        }
+
+        .question-number {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .question-text {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 14px;
+            border: 1px solid #CED4DA;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 13px;
+        }
+
+        .option-item:hover {
+            background-color: #F1F3F5;
+            border-color: #ADB5BD;
+        }
+
+        .option-item input[type="radio"] {
+            margin-right: 12px;
+            accent-color: var(--primary-color);
+            width: 16px;
+            height: 16px;
+        }
+
+        .option-item.selected {
+            background-color: #E6F4F8;
+            border-color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #E9ECEF;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary {
+            background-color: #E9ECEF;
+            color: var(--text-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #DEE2E6;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+        }
+
+        /* Embedded Iframe Container Right Side */
+        .iframe-container {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .ar-instruction {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(13, 92, 117, 0.85);
+            color: var(--white);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            z-index: 5;
+        }
+
+        /* Custom Scrollbar for left content */
+        .content-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .content-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .content-container::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+        .content-container::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation / Application Header -->
+    <header>
+        <div class="header-title">
+            <h1>MEDIA PEMBELAJARAN INTERAKTIF: GEOMETRI RUANG</h1>
+            <p>Kurikulum Merdeka — Matematika Fase F (Kelas XI/XII)</p>
+        </div>
+        <div class="header-meta">
+            <div class="author"><i class="fa-solid fa-user-tie" style="color: var(--accent-color); margin-right: 5px;"></i> Kurnia Fermani Hidayah, S.Si., M.Pd.</div>
+            <div class="school">SMAIT Abu Bakar Yogyakarta</div>
+        </div>
+    </header>
+
+    <!-- Split Screen Core Wrapper -->
+    <div class="workspace">
+        
+        <!-- Left Column: Interaction & Pedagogy -->
+        <div class="panel-left">
+            <nav class="tabs-nav">
+                <button class="tab-btn active" onclick="switchTab(event, 'tujuan')">
+                    <i class="fa-solid fa-bullseye"></i> Tujuan Pembelajaran
+                </button>
+                <button class="tab-btn" onclick="switchTab(event, 'materi')">
+                    <i class="fa-solid fa-book-open"></i> Uraian Materi
+                </button>
+                <button class="tab-btn" onclick="switchTab(event, 'evaluasi')">
+                    <i class="fa-solid fa-file-pen"></i> Evaluasi Mandiri
+                </button>
+            </nav>
+
+            <div class="content-container">
+                
+                <!-- TAB 1: TUJUAN PEMBELAJARAN -->
+                <div id="tujuan" class="tab-content active">
+                    <h2>Tujuan Pembelajaran</h2>
+                    <p>Selamat datang di Media Interaktif Geometri Ruang Fase F. Media ini dirancang khusus untuk membantu Anda memahami struktur, dimensi, dan keterkaitan spasial objek tiga dimensi secara konkret.</p>
+                    
+                    <div class="info-box">
+                        <strong>Capaian Pembelajaran Elemen Geometri:</strong> Di akhir fase F, peserta didik dapat menentukan volume dan luas permukaan bangun ruang serta menyelesaikan masalah kontekstual yang berkaitan dengan geometri ruang.
+                    </div>
+
+                    <p>Setelah mengeksplorasi media pembelajaran ini, Anda diharapkan mampu:</p>
+                    <ul class="objective-list">
+                        <li>Mengidentifikasi komponen struktural bangun ruang (titik sudut, rusuk, bidang/sisi, diagonal ruang, dan bidang diagonal).</li>
+                        <li>Menganalisis hubungan geometris antar unsur dalam ruang (jarak titik ke titik, titik ke garis, dan titik ke bidang) dengan akurat.</li>
+                        <li>Memvisualisasikan bentuk jaring-jaring proyeksi dari model 3D yang disediakan.</li>
+                        <li>Memecahkan masalah matematis kompleks terkait perhitungan dimensi dan rasio spasial pada bangun geometri ruang.</li>
+                    </ul>
+                </div>
+
+                <!-- TAB 2: URAIAN MATERI -->
+                <div id="materi" class="tab-content">
+                    <h2>Uraian Materi: Dimensi Tiga</h2>
+                    <p>Gunakan panel simulasi di sebelah kanan untuk memutar, memperbesar, dan membedah model arsitektur 3D secara langsung sebagai penunjang teori di bawah ini.</p>
+                    
+                    <div class="info-box">
+                        <i class="fa-solid fa-lightbulb" style="color: #0D5C75; margin-right: 5px;"></i> 
+                        <strong>Petunjuk Visual:</strong> Sambil membaca konsep, cobalah berinteraksi dengan objek 3D di sisi kanan agar Anda memiliki perspektif ruang yang utuh.
+                    </div>
+
+                    <h3 style="font-size: 14px; margin: 15px 0 8px; color: var(--primary-color);">1. Jarak Antar Titik dalam Ruang</h3>
+                    <p>Jarak antara dua titik adalah panjang ruas garis terpendek yang menghubungkan kedua titik tersebut. Pada sebuah kubus dengan panjang rusuk <span class="math-text">a</span>, berlaku rumus cepat:</p>
+                    
+                    <div class="formula-card">
+                        <div class="formula-title">Rumus Diagonal Kubus</div>
+                        <p>• Diagonal Sisi / Bidang = <span class="math-text">a√2</span></p>
+                        <p>• Diagonal Ruang = <span class="math-text">a√3</span></p>
+                    </div>
+
+                    <h3 style="font-size: 14px; margin: 15px 0 8px; color: var(--primary-color);">2. Jarak Titik ke Garis</h3>
+                    <p>Jarak titik ke garis adalah panjang ruas garis yang ditarik dari titik tersebut dan tegak lurus (<span class="math-text">perpendicular</span>) terhadap garis sasaran.</p>
+
+                    <h3 style="font-size: 14px; margin: 15px 0 8px; color: var(--primary-color);">3. Jarak Titik ke Bidang</h3>
+                    <p>Jarak titik ke bidang ditentukan oleh proyeksi tegak lurus titik tersebut pada sebuah garis atau area yang terletak tepat di atas permukaan bidang target.</p>
+                </div>
+
+                <!-- TAB 3: EVALUASI (10 SOAL PG DENGAN 5 OPSI) -->
+                <div id="evaluasi" class="tab-content">
+                    <div class="quiz-container">
+                        <h2>Evaluasi Pilihan Ganda</h2>
+                        
+                        <!-- Wrapper Dinamis Soal (Menggunakan JS untuk navigasi antar 10 soal) -->
+                        <div id="quiz-question-box">
+                            <!-- Soal akan di-render via Javascript di bawah -->
+                        </div>
+
+                        <div class="quiz-nav">
+                            <button class="btn btn-secondary" id="prev-btn" onclick="changeQuestion(-1)" disabled>
+                                <i class="fa-solid fa-arrow-left"></i> Kembali
+                            </button>
+                            <button class="btn btn-primary" id="next-btn" onclick="changeQuestion(1)">
+                                Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Right Column: Interactive 3D/AR Simulation Frame -->
+        <div class="panel-right">
+            <!-- Instruction overlay -->
+            <div class="ar-instruction">
+                <i class="fa-solid fa-cube animate-spin"></i> 
+                <span>Klik & Geser untuk rotasi 3D | Scroll untuk Zoom</span>
+            </div>
+            
+            <!-- Embed Iframe Assembler Edu -->
+            <iframe 
+                class="iframe-container" 
+                src="https://asblr.com/zvb752" 
+                allowfullscreen 
+                allow="xr-spatial-tracking; gyroscope; accelerometer;">
+            </iframe>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Data & Logic for Interactive Mockup Controls -->
+    <script>
+        // Tab Navigation Logic
+        function switchTab(evt, tabId) {
+            const tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+            const tabButtons = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // 10 Question Data Bank for Fase F Space Geometry
+        const questions = [
+            {
+                q: "Diberikan kubus ABCD.EFGH dengan panjang rusuk 6 cm. Jarak titik A ke titik G (diagonal ruang) adalah...",
+                options: ["6 cm", "6√2 cm", "6√3 cm", "12 cm", "12√2 cm"],
+                correct: 2
+            },
+            {
+                q: "Pada kubus ABCD.EFGH, kedudukan bidang ABCD terhadap bidang EFGH adalah...",
+                options: ["Saling berpotongan", "Saling sejajar", "Saling tegak lurus", "Saling bersilangan", "Saling berhimpit"],
+                correct: 1
+            },
+            {
+                q: "Diketahui limas segi empat beraturan T.ABCD dengan panjang rusuk alas 8 cm dan rusuk tegak 4√3 cm. Tinggi limas tersebut adalah...",
+                options: ["4 cm", "4√2 cm", "5 cm", "6 cm", "8 cm"],
+                correct: 0
+            },
+            {
+                q: "Diketahui kubus ABCD.EFGH dengan panjang rusuk 8 cm. Jarak titik H ke garis AC adalah...",
+                options: ["4√2 cm", "4√3 cm", "4√6 cm", "8√2 cm", "8√3 cm"],
+                correct: 2
+            },
+            {
+                q: "Pada kubus ABCD.EFGH dengan panjang rusuk a cm, jarak titik C ke bidang BDG adalah...",
+                options: ["1/3 a cm", "1/2 a cm", "1/3 a√3 cm", "2/3 a√3 cm", "a√3 cm"],
+                correct: 2
+            },
+            {
+                q: "Besar sudut yang terbentuk antara garis AH dan bidang BDHF pada kubus ABCD.EFGH adalah...",
+                options: ["30°", "45°", "60°", "75°", "90°"],
+                correct: 0
+            },
+            {
+                q: "Diketahui kubus ABCD.EFGH dengan panjang rusuk 10 cm. Jika P adalah titik tengah koordinat rusuk CG, maka jarak dari titik A ke titik P adalah...",
+                options: ["5 cm", "5√2 cm", "15 cm", "5√5 cm", "3√5 cm"],
+                correct: 2
+            },
+            {
+                q: "Sebuah balok memiliki ukuran panjang 12 cm, lebar 4 cm, dan tinggi 3 cm. Panjang diagonal ruang balok tersebut berukuran...",
+                options: ["13 cm", "14 cm", "15 cm", "12√2 cm", "13√2 cm"],
+                correct: 0
+            },
+            {
+                q: "Pada kubus ABCD.EFGH, garis yang bersilangan dengan garis AB adalah...",
+                options: ["Garis CD", "Garis EF", "Garis CG", "Garis BC", "Garis AD"],
+                correct: 2
+            },
+            {
+                q: "Diketahui kubus ABCD.EFGH dengan rusuk 6 cm. Nilai kosinus sudut antara bidang AFH dan bidang CFH adalah...",
+                options: ["1/3", "1/2", "2/3", "1/4", "1/5"],
+                correct: 0
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+
+        function renderQuestion() {
+            const container = document.getElementById("quiz-question-box");
+            const currentQ = questions[currentQuestionIndex];
+            
+            let optionsHTML = "";
+            const optionLabels = ["A", "B", "C", "D", "E"];
+            
+            currentQ.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentQuestionIndex] === idx ? "selected" : "";
+                const isChecked = userAnswers[currentQuestionIndex] === idx ? "checked" : "";
+                optionsHTML += `
+                    <label class="option-item ${isSelected}" onclick="selectOption(${idx})">
+                        <input type="radio" name="q_opt" value="${idx}" ${isChecked}>
+                        <span><strong>${optionLabels[idx]}.</strong> ${opt}</span>
+                    </label>
+                `;
+            });
+
+            container.innerHTML = `
+                <div class="question-number">Pertanyaan ${currentQuestionIndex + 1} dari ${questions.length}</div>
+                <div class="question-text">${currentQ.q}</div>
+                <div class="options-list">
+                    ${optionsHTML}
+                </div>
+            `;
+
+            // Update Nav Buttons
+            document.getElementById("prev-btn").disabled = currentQuestionIndex === 0;
+            if (currentQuestionIndex === questions.length - 1) {
+                document.getElementById("next-btn").innerHTML = 'Selesai <i class="fa-solid fa-check-double"></i>';
+            } else {
+                document.getElementById("next-btn").innerHTML = 'Selanjutnya <i class="fa-solid fa-arrow-right"></i>';
+            }
+        }
+
+        function selectOption(index) {
+            userAnswers[currentQuestionIndex] = index;
+            // Re-render to update selected styling immediately
+            renderQuestion();
+        }
+
+        function changeQuestion(direction) {
+            if (direction === 1 && currentQuestionIndex === questions.length - 1) {
+                // Submit action / Calculate Result
+                let score = 0;
+                userAnswers.forEach((ans, i) => {
+                    if (ans === questions[i].correct) score++;
+                });
+                alert(`Evaluasi Selesai!\nSkor Anda: ${(score / questions.length) * 100} / 100\nBenar: ${score} dari ${questions.length} soal.`);
+                return;
+            }
+            
+            currentQuestionIndex += direction;
+            renderQuestion();
+        }
+
+        // Initialize first quiz load
+        renderQuestion();
+    </script>
+</body>
+</html>
